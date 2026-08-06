@@ -75,7 +75,7 @@ drop shadows.
 
 ## Layout
 
-- Leave the top 5% of the screen empty — don't place content there (status bar /
+- Leave the top 10% of the screen empty — don't place content there (status bar /
   notch / dynamic island territory).
 - Leave a 5% gap on the left and right edges of the screen; content should not
   run edge-to-edge.

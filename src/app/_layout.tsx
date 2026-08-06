@@ -1,22 +1,36 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import AppTabs from '@/components/app-tabs';
+import { hasCompletedOnboarding } from '@/lib/settings';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function RootLayout() {
   useEffect(() => {
-    SplashScreen.hideAsync();
+    hasCompletedOnboarding()
+      .then((completed) => {
+        if (!completed) {
+          router.replace('/onboarding');
+        }
+      })
+      .finally(() => {
+        SplashScreen.hideAsync();
+      });
   }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AppTabs />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider value={DefaultTheme}>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding-info" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding-goal" options={{ headerShown: false }} />
+          <Stack.Screen name="food-detail" options={{ presentation: 'modal', title: 'Food Detail' }} />
+        </Stack>
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }

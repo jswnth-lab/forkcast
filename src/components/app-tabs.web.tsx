@@ -7,7 +7,7 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
-import { Sun, PlusCircle, TrendingUp, Settings, type LucideIcon } from 'lucide-react-native';
+import { Sun, PlusCircle, Search, ScanBarcode, TrendingUp, Settings, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, View, StyleSheet, type LayoutChangeEvent, type ViewStyle } from 'react-native';
 import Animated, {
@@ -22,9 +22,15 @@ import { MaxContentWidth, Spacing } from '@/constants/theme';
 const ICON_COLOR_ACTIVE = '#FFFFFF';
 const ICON_COLOR_INACTIVE = 'rgba(255,255,255,0.55)';
 
-const TABS: { name: string; href: '/' | '/log' | '/history' | '/settings'; icon: LucideIcon }[] = [
+const TABS: {
+  name: string;
+  href: '/' | '/log' | '/search' | '/scan' | '/history' | '/settings';
+  icon: LucideIcon;
+}[] = [
   { name: 'today', href: '/', icon: Sun },
   { name: 'log', href: '/log', icon: PlusCircle },
+  { name: 'search', href: '/search', icon: Search },
+  { name: 'scan', href: '/scan', icon: ScanBarcode },
   { name: 'history', href: '/history', icon: TrendingUp },
   { name: 'settings', href: '/settings', icon: Settings },
 ];

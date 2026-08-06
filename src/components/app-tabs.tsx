@@ -1,17 +1,14 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
-import { useColorScheme } from 'react-native';
 
-import { Colors } from '@/constants/theme';
-
+// The dock stays dark glass regardless of the rest of the (light-only) app
+// — see app-tabs.web.tsx for the same choice on web.
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
-
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      blurEffect="systemChromeMaterialDark"
+      indicatorColor="rgba(255,255,255,0.16)"
+      labelStyle={{ default: { color: 'rgba(255,255,255,0.55)' }, selected: { color: '#FFFFFF' } }}
+      iconColor={{ default: 'rgba(255,255,255,0.55)', selected: '#FFFFFF' }}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Today</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="sun.max" />
@@ -20,6 +17,16 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="log">
         <NativeTabs.Trigger.Label>Log</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="plus.circle" />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="search">
+        <NativeTabs.Trigger.Label>Search</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="magnifyingglass" />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="scan">
+        <NativeTabs.Trigger.Label>Scan</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="barcode.viewfinder" />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="history">

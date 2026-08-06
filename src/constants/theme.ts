@@ -7,21 +7,30 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+// Forkcast color palette — see CLAUDE.md. The app is light-only for v1
+// (no dark mode), so Colors.dark just mirrors Colors.light for now.
+export const Palette = {
+  cloud: '#F6F6F6',
+  frost: '#D9E7F5',
+  sky: '#5FA8E0',
+  mint: '#B9F0DA',
+  amber: '#FFD9B3',
+  coral: '#FF6B6B',
+  ink: '#2C2F36',
+  muted: '#8A8F98',
+} as const;
+
+const light = {
+  text: Palette.ink,
+  background: Palette.cloud,
+  backgroundElement: Palette.frost,
+  backgroundSelected: '#C7DCF0',
+  textSecondary: Palette.muted,
+};
+
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  light,
+  dark: light,
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
@@ -61,5 +70,5 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+export const BottomTabInset = Platform.select({ ios: 50, android: 80, web: 70, default: 70 });
 export const MaxContentWidth = 800;
